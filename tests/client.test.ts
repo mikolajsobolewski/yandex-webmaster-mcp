@@ -73,7 +73,7 @@ describe("client", () => {
     expect(result).toEqual({ hosts: [] });
   });
 
-  it("apiGet passes Bearer token and Accept headers", async () => {
+  it("apiGet passes OAuth token and Accept headers", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(jsonResponse({}));
 
     const { apiGet } = await import("../src/client.js");
@@ -82,7 +82,7 @@ describe("client", () => {
     const opts = fetchSpy.mock.calls[0][1] as RequestInit;
     expect(opts.headers).toEqual(
       expect.objectContaining({
-        Authorization: "Bearer test-token-123",
+        Authorization: "OAuth test-token-123",
         Accept: "application/json",
       }),
     );

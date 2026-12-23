@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { createServer } from "../src/index.js";
@@ -39,6 +39,24 @@ describe("createServer", () => {
     expect(tools.map((t) => t.name).sort()).toEqual(EXPECTED_TOOLS);
     await client.close();
     await server.close();
+  });
+
+  it("validates input and applies defaults through the MCP client", async () => {
+    const { server, client } = await connectedClient();
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ hosts: [] }));
+    try {
+      const invalid = await client.callTool({ name: "get_hosts", arguments: { format: "xml" } });
+      expect(invalid.isError).toBe(true);
+      expect(fetchMock).not.toHaveBeenCalled();
+
+      const result = await client.callTool({ name: "get_hosts", arguments: {} });
+      expect(result.content).toEqual([{ type: "text", text: "_(no hosts in this account)_" }]);
+      expect(fetchMock.mock.calls[0][0]).toBe("https://api.webmaster.yandex.net/v4/user/99/hosts/");
+    } finally {
+      fetchMock.mockRestore();
+      await client.close();
+      await server.close();
+    }
   });
 
   it("marks reads as readOnly and submit_url as a non-read action", async () => {
