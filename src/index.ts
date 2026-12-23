@@ -42,12 +42,16 @@ const ACTION = { readOnlyHint: false, idempotentHint: false } as const;
 
 /** Map a thrown error to an actionable message for the model. */
 function friendlyError(error: unknown): string {
+  if (error instanceof Error && error.cause instanceof YandexApiError) error = error.cause;
   if (error instanceof YandexApiError) {
     switch (error.status) {
       case 401:
         return "Authentication failed (401): YANDEX_WEBMASTER_TOKEN is invalid or expired. Re-issue an OAuth token.";
       case 403:
-        return "Access denied (403): the token lacks the webmaster:api scope, or this account has no access to the host.";
+        if (/"error_code"\s*:\s*"INVALID_OAUTH_TOKEN"/.test(error.body)) {
+          return "Authentication failed (403): YANDEX_WEBMASTER_TOKEN is invalid or expired. Re-issue an OAuth token.";
+        }
+        return "Access denied (403): check Webmaster permissions and the account's access to the host.";
       case 404:
         return "Not found (404): check the host_id (call get_hosts) or other identifiers.";
       case 429:

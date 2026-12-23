@@ -62,7 +62,8 @@ export async function resolveUserId(): Promise<string> {
       const reason = error instanceof Error ? error.message : String(error);
       throw new Error(
         `Could not resolve Yandex user id automatically (${reason}). ` +
-          "Set YANDEX_WEBMASTER_USER_ID, or check the token's webmaster:api scope.",
+          "Set YANDEX_WEBMASTER_USER_ID, or check the token's webmaster:hostinfo and webmaster:verify permissions.",
+        { cause: error },
       );
     }
   })();

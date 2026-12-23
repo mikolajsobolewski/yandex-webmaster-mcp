@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-12-23
+
+### Changed
+
+- **Breaking:** Node.js 20 or later is required. Use Node.js 22.12+, 24 or 26 for tests.
+- The project MCP configuration now runs the local build. Run `npm ci` and
+  `npm run build`, then provide `YANDEX_WEBMASTER_TOKEN` in the client environment.
+- Updated the MCP SDK, Zod, Vitest and transitive dependencies.
+
+### Fixed
+
+- Send the documented OAuth authorization header and list the required Webmaster permissions.
+- Distinguish invalid tokens from access restrictions in HTTP 403 responses.
+
 ## [2.0.0]
 
 ### Fixed

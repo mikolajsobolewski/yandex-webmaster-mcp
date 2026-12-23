@@ -59,6 +59,26 @@ describe("createServer", () => {
     }
   });
 
+  it.each([
+    ["INVALID_OAUTH_TOKEN", "invalid or expired"],
+    ["ACCESS_FORBIDDEN", "Access denied"],
+  ])("explains 403 errors for %s", async (code, message) => {
+    delete process.env.YANDEX_WEBMASTER_USER_ID;
+    const { server, client } = await connectedClient();
+    const mock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(Response.json({ error_code: code }, { status: 403 }));
+    try {
+      const result = await client.callTool({ name: "get_hosts", arguments: {} });
+      expect(result.isError).toBe(true);
+      expect(result.content).toEqual([{ type: "text", text: expect.stringContaining(message) }]);
+    } finally {
+      mock.mockRestore();
+      await client.close();
+      await server.close();
+    }
+  });
+
   it("marks reads as readOnly and submit_url as a non-read action", async () => {
     const { server, client } = await connectedClient();
     const { tools } = await client.listTools();

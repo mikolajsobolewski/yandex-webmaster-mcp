@@ -17,6 +17,9 @@ MCP-сервер для API Яндекс.Вебмастер — сайты, ин
 
 ### Локальная сборка форка
 
+Для запуска версии 3 требуется Node.js 20 или новее.
+Версии форка отмечены тегами `vMAJOR.MINOR.PATCH`. Изменения перечислены в [CHANGELOG.md](CHANGELOG.md).
+
 Для разработки и тестов используйте Node.js 22.12+ из ветки 22, 24 или 26.
 В корне проекта выполните `npm ci` и `npm run build`. Задайте
 `YANDEX_WEBMASTER_TOKEN` в окружении MCP-клиента и запустите клиент из корня проекта.
@@ -50,22 +53,22 @@ claude mcp add yandex-webmaster -e YANDEX_WEBMASTER_TOKEN=ваш_oauth_токе�
 
 ## Авторизация
 
-Нужен только **`YANDEX_WEBMASTER_TOKEN`** — OAuth-токен с правом `webmaster:api`.
+Нужен только **`YANDEX_WEBMASTER_TOKEN`** — OAuth-токен с правами `webmaster:hostinfo` и `webmaster:verify`.
 `user_id` определяется автоматически через `GET /user/`, задавать его руками не нужно.
 
 Как получить токен:
 
-1. Создайте приложение на <https://oauth.yandex.ru/> и выдайте ему право
-   **Яндекс.Вебмастер (`webmaster:api`)**.
+1. Создайте приложение на <https://oauth.yandex.ru/> и выберите права
+   `webmaster:hostinfo` и `webmaster:verify`.
 2. Получите OAuth-токен по
-   [инструкции Яндекса](https://yandex.ru/dev/id/doc/ru/access) и положите его в
+   [инструкции Яндекса](https://yandex.ru/dev/webmaster/doc/ru/tasks/how-to-get-oauth) и положите его в
    `YANDEX_WEBMASTER_TOKEN`.
 
 ### Переменные окружения
 
 | Переменная                 | Обяз. | Назначение                                                               |
 | -------------------------- | :---: | ------------------------------------------------------------------------ |
-| `YANDEX_WEBMASTER_TOKEN`   |  да   | OAuth-токен с правом `webmaster:api`                                     |
+| `YANDEX_WEBMASTER_TOKEN`   |  да   | OAuth-токен с правами `webmaster:hostinfo` и `webmaster:verify`          |
 | `YANDEX_WEBMASTER_USER_ID` |  нет  | Числовой user ID. Если не задан — определяется автоматически             |
 | `PORT`                     |  нет  | Порт HTTP-режима (по умолчанию `3100`)                                   |
 | `MCP_ALLOWED_HOSTS`        |  нет  | Разрешённые Host для HTTP (CSV). `*` — отключить защиту от DNS-rebinding |

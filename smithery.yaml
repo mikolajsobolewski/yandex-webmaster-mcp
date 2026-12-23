@@ -1,6 +1,6 @@
 name: yandex-webmaster-mcp
 description: MCP server for Yandex.Webmaster API - hosts, indexing, search queries, sitemaps, diagnostics, recrawl.
-version: 2.0.0
+version: 3.0.0
 
 startCommand:
   type: stdio
@@ -9,7 +9,7 @@ startCommand:
     properties:
       YANDEX_WEBMASTER_TOKEN:
         type: string
-        description: Yandex OAuth token with webmaster:api scope
+        description: Yandex OAuth token with webmaster:hostinfo and webmaster:verify permissions
       YANDEX_WEBMASTER_USER_ID:
         type: string
         description: Optional numeric user ID. Auto-detected from GET /user/ when omitted.
